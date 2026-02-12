@@ -1,0 +1,59 @@
+/* Conteneur principal */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding-top: 30px;
+}
+
+/* Titre */
+h2 {
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+/* Barre de recherche */
+input.form-control {
+  height: 45px;
+  border-radius: 6px;
+}
+
+/* Card suggestion */
+.card {
+  border-radius: 10px;
+  border: 1px solid #e6e6e6;
+}
+
+/* Titre suggestion */
+.card-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Description */
+.card-text {
+  color: #555;
+  font-size: 15px;
+}
+
+/* Badges status */
+.badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* Boutons */
+.btn {
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* Bouton like */
+.btn-primary {
+  background-color: #0d6efd;
+}
+
+/* Bouton favoris */
+.btn-outline-secondary {
+  border-color: #ddd;
+}
