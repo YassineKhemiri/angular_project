@@ -7,8 +7,9 @@ import { NavComponent } from './nav/nav.component';
 import { HomeComponent } from './home/home.component';
 import { FooterComponent } from './footer/footer.component';
 import { FormsModule } from '@angular/forms';
-import { ListSuggestionComponent } from './core/list-suggestion/list-suggestion.component';
+import { ListSuggestionComponent } from './features/suggestions/list-suggestion/list-suggestion.component';
 import { NotfoundComponent } from './notfound/notfound.component';
+import { SuggestionDetailsComponent } from './features/suggestions/suggestion-details/suggestion-details.component';
 
 @NgModule({
   declarations: [
@@ -17,7 +18,8 @@ import { NotfoundComponent } from './notfound/notfound.component';
     HomeComponent,
     FooterComponent,
     ListSuggestionComponent,
-    NotfoundComponent
+    NotfoundComponent,
+    SuggestionDetailsComponent
   ],
   imports: [
     BrowserModule,
