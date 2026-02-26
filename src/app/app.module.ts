@@ -6,10 +6,11 @@ import { AppComponent } from './app.component';
 import { NavComponent } from './nav/nav.component';
 import { HomeComponent } from './home/home.component';
 import { FooterComponent } from './footer/footer.component';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ListSuggestionComponent } from './features/suggestions/list-suggestion/list-suggestion.component';
 import { NotfoundComponent } from './notfound/notfound.component';
 import { SuggestionDetailsComponent } from './features/suggestions/suggestion-details/suggestion-details.component';
+import { UserFormComponent } from './user-form/user-form.component';
 
 @NgModule({
   declarations: [
@@ -19,12 +20,14 @@ import { SuggestionDetailsComponent } from './features/suggestions/suggestion-de
     FooterComponent,
     ListSuggestionComponent,
     NotfoundComponent,
-    SuggestionDetailsComponent
+    SuggestionDetailsComponent,
+    UserFormComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    FormsModule
+    FormsModule,
+    ReactiveFormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]

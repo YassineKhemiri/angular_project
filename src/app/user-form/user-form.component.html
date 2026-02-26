@@ -1,0 +1,11 @@
+<form [formGroup]="userForm" (ngSubmit)="addUser()">
+
+  <label>Email</label>
+  <input type="email" formControlName="email">
+
+  <label>City</label>
+  <input type="text" formControlName="city">
+
+  <button type="submit">submit</button>
+
+</form>
