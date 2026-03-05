@@ -11,6 +11,7 @@ import { ListSuggestionComponent } from './features/suggestions/list-suggestion/
 import { NotfoundComponent } from './notfound/notfound.component';
 import { SuggestionDetailsComponent } from './features/suggestions/suggestion-details/suggestion-details.component';
 import { UserFormComponent } from './user-form/user-form.component';
+import { provideHttpClient } from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -29,7 +30,7 @@ import { UserFormComponent } from './user-form/user-form.component';
     FormsModule,
     ReactiveFormsModule
   ],
-  providers: [],
+  providers: [provideHttpClient()],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

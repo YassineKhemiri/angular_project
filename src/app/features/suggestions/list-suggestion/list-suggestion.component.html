@@ -55,6 +55,14 @@
           Ajouter suggestion
         </button>
 
+        <button class="btn btn-danger" (click)="deleteSuggestion(s.id)">
+          Supprimer
+        </button>
+
+        <button class="btn btn-warning" [routerLink]="['/suggestions/edit',s.id]">
+          Update
+        </button>
+
       </div>
 
     </div>

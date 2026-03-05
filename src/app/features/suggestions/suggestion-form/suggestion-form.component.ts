@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Suggestion } from '../../../models/suggestion';
-import { SuggestionService } from '../suggestion.service';
+import { SuggestionService } from '../../../core/services/suggestion.service';
 
 @Component({
   selector: 'app-suggestion-form',
@@ -12,6 +12,9 @@ import { SuggestionService } from '../suggestion.service';
 export class SuggestionFormComponent {
 
   suggestionForm!: FormGroup;
+
+  id!: number;
+
 
   categories: string[] = [
     'Infrastructure et bâtiments',
@@ -26,7 +29,8 @@ export class SuggestionFormComponent {
     'Autre'
   ];
 
-  constructor(private fb: FormBuilder, private router: Router ,   private suggestionService: SuggestionService) {}
+  constructor(private fb: FormBuilder, private router: Router, private service: SuggestionService, private ar: ActivatedRoute) { }
+
 
   ngOnInit() {
     this.suggestionForm = this.fb.group({
@@ -43,20 +47,29 @@ export class SuggestionFormComponent {
       date: [{ value: new Date(), disabled: true }],
       status: [{ value: 'en_attente', disabled: true }]
     });
+
+    this.id = this.ar.snapshot.params['id'];
+
+    if (this.id) {
+
+      this.service.getSuggestionById(this.id).subscribe(data => {
+
+        this.suggestionForm.patchValue(data);
+
+      });
+    }
   }
 
   onSubmit() {
-  if (this.suggestionForm.invalid) return;
+    if (this.id) {
 
-  const newSuggestion: Suggestion = {
-    id: Date.now(),
-    ...this.suggestionForm.getRawValue(),
-    nbLikes: 0
-  };
+      this.service.updateSuggestion(this.id, this.suggestionForm.getRawValue())
+        .subscribe(() => {
+          this.router.navigate(['/suggestions']);
+        });
 
-  this.suggestionService.addSuggestion(newSuggestion);
-
-  this.router.navigate(['/suggestions']);
-}
+    }
+  }
 
 }
+
